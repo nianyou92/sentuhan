@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentuhan Impian - Secure Triage Portal</title>
+    <style>
+        :root {
+            --primary-dark: #1e293b;
+            --accent-blue: #0284c7;
+            --accent-hover: #0369a1;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .triage-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .triage-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .triage-header h2 {
+            color: var(--primary-dark);
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .triage-header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            color: var(--text-dark);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .question-group {
+            margin-bottom: 20px;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .option-btn.selected {
+            background-color: #e0f2fe;
+            border-color: var(--accent-blue);
+            color: #0369a1;
+        }
+
+        .terms-group {
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .terms-checkbox {
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .terms-text {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .submit-section {
+            text-align: center;
+        }
+
+        .whatsapp-btn {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba5a;
+        }
+
+        .whatsapp-btn:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .confidential-tag {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 12px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="triage-card">
+    <div class="triage-header">
+        <h2>Crisis Support Portal</h2>
+        <p>Take a breath. We are here to help. Fill in your details and answer 3 quick questions so we can arrange immediate support.</p>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="form-group">
+        <label class="form-label" for="userName">Your Name</label>
+        <input type="text" id="userName" class="form-input" placeholder="e.g., John Doe">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="userPhone">Contact Phone Number</label>
+        <input type="tel" id="userPhone" class="form-input" placeholder="e.g., 0123456789">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="userAddress">Incident Address / Location</label>
+        <input type="text" id="userAddress" class="form-input" placeholder="e.g., Street name, Area, City">
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-group" data-question="1">
+        <span class="form-label">1. How is the individual right now?</span>
+        <div class="options-grid">
+            <button class="option-btn" data-value="A">A. Calm / under control</button>
+            <button class="option-btn" data-value="B">B. Aggressive / under control</button>
+            <button class="option-btn" data-value="C">C. Aggressive / beyond our control</button>
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-group" data-question="2">
+        <span class="form-label">2. Any physical injuries?</span>
+        <div class="options-grid">
+            <button class="option-btn" data-value="A">A. No</button>
+            <button class="option-btn" data-value="B">B. Yes, mild injury</button>
+            <button class="option-btn" data-value="C">C. Yes, severe injury with life risk</button>
+        </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-group" data-question="3">
+        <span class="form-label">3. What is your primary priority?</span>
+        <div class="options-grid">
+            <button class="option-btn" data-value="A">A. I need an invisible, private escort (Luxury MPV)</button>
+            <button class="option-btn" data-value="B">B. I need immediate medical stabilization (Specialized Ambulance)</button>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions -->
+    <div class="terms-group">
+        <input type="checkbox" id="terms" class="terms-checkbox">
+        <label for="terms" class="terms-text">I agree to the terms & conditions and consent to sharing this emergency details for medical assessment.</label>
+    </div>
+
+    <!-- Submit Section -->
+    <div class="submit-section">
+        <button id="submitTriage" class="whatsapp-btn" disabled>Secure My Team & Connect on WhatsApp</button>
+        <span class="confidential-tag">🔒 All information is completely private and confidential.</span>
+    </div>
+</div>
+
+<script>
+    // State tracking
+    const selections = { 1: null, 2: null, 3: null };
+    const questionGroups = document.querySelectorAll('.question-group');
+    const submitBtn = document.getElementById('submitTriage');
+    const termsCheckbox = document.getElementById('terms');
+    
+    // Inputs elements
+    const nameInput = document.getElementById('userName');
+    const phoneInput = document.getElementById('userPhone');
+    const addressInput = document.getElementById('userAddress');
+
+    const whatsappNumber = "601139994603";
+
+    // Handle Option Button Selection
+    questionGroups.forEach(group => {
+        const qId = group.getAttribute('data-question');
+        const buttons = group.querySelectorAll('.option-btn');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selections[qId] = btn.getAttribute('data-value');
+                validateForm();
+            });
+        });
+    });
+
+    // Handle Checkbox & Text Input Changes
+    termsCheckbox.addEventListener('change', validateForm);
+    nameInput.addEventListener('input', validateForm);
+    phoneInput.addEventListener('input', validateForm);
+    addressInput.addEventListener('input', validateForm);
+
+    function validateForm() {
+        // Simple verification: All fields filled, questions answered, and terms accepted
+        const inputsFilled = nameInput.value.trim() !== "" && phoneInput.value.trim() !== "" && addressInput.value.trim() !== "";
+        const questionsAnswered = selections[1] && selections[2] && selections[3];
+        const termsAccepted = termsCheckbox.checked;
+
+        if (inputsFilled && questionsAnswered && termsAccepted) {
+            submitBtn.removeAttribute('disabled');
+        } else {
+            submitBtn.setAttribute('disabled', 'true');
+        }
+    }
+
+    // Submit Action
+    submitBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const address = addressInput.value.trim();
+
+        // Interpret text representations mapping inside the codes
+        const text1 = selections[1] === 'A' ? 'Calm/under control' : selections[1] === 'B' ? 'Aggressive/under control' : 'Aggressive/beyond control';
+        const text2 = selections[2] === 'A' ? 'No injury' : selections[2] === 'B' ? 'Mild injury' : 'Severe injury with life risk';
+        const text3 = selections[3] === 'A' ? 'Luxury MPV' : 'Ambulance needed';
+
+        // Construct the [Result] segment block
+        const resultSegment = `[Caller: ${name}, Phone: ${phone}, Address: ${address} | Triage: 1-${selections[1]} (${text1}), 2-${selections[2]} (${text2}), 3-${selections[3]} (${text3})]`;
+        
+        // Final pre-filled text assembly string
+        const finalMessage = `Hi Sentuhan Impian, I need urgent assistance. Please call me back instantly! ${resultSegment}`;
+        
+        // Direct execution encoding
+        const encodedMessage = encodeURIComponent(finalMessage);
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        
+        window.open(whatsappUrl, '_blank');
+    });
+</script>
+
+</body>
+</html>
